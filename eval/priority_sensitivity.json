@@ -1113,10 +1113,8 @@
     {
       "region": "puducherry_coast",
       "input_file": "puducherry_coast.run.json",
-      "input_sha256": "dbce8f26304803f06a4ed3fc128f6b6f75499af5d9138b4b2869a0fedec697de",
-      "inputs_degraded": [
-        "vessels: no GFW SAR detections supplied \u2014 run `python scripts/fetch_data.py --instructions --dataset gfw`."
-      ],
+      "input_sha256": "cfa65de93950d5616006eb3521ef48e7e500a1b353f863ea5b3f356f3aeb81b3",
+      "inputs_degraded": [],
       "vessel_capacity": 3,
       "planning_horizon_days": 7,
       "candidate_count": 3,

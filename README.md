@@ -60,7 +60,7 @@ and caveats are in [eval/results.md](eval/results.md).
 | Full-input system run, Honduras (open sea) | 17.6 min end to end; top priority 0.841 | `latency_open_sea.json`, `ablation_system_open_sea.json` |
 
 Real runs in the console: **Honduras 155 candidates / 112 verified; Gonâve 12 / 2
-(held-out detector); Puducherry 6 / 3 (exploratory; GFW data unavailable, not zero vessels)**. These are pipeline
+(held-out detector); Puducherry 6 / 3 (exploratory; GFW added December 14)**. These are pipeline
 outputs, not confirmed debris. Detection is restricted to open sea; an earlier export
 also counted land, inland water, image edges and shorelines (see the November 7 correction in
 [eval/results.md](eval/results.md)).

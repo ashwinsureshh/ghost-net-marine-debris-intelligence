@@ -26,7 +26,7 @@ The Mac built a local 8.8 MiB bundle at
 |---|---:|---:|---|
 | Gulf of Honduras | 155 | 112 | GFW observations are aggregated grid records; open-sea re-export Nov 8 |
 | Gulf of Gonave | 12 | 2 | Held-out geography does not supply local accuracy labels; open-sea re-export Nov 8 |
-| Puducherry coast | 6 | 3 | GFW unavailable; no independent local ground truth; open-sea re-export Nov 8 |
+| Puducherry coast | 6 | 3 | GFW added Dec 14 (one Sentinel-1 pass, 1 Feb 2021); no independent local ground truth; open-sea re-export Nov 8 |
 | Synthetic coastal demo | 7 | 3 | Illustrative only |
 
 Generated assets are ignored by Git. Rebuild from the integrated release using
@@ -46,8 +46,10 @@ validation remains outstanding. Open the local preview manually before the demo.
 3. Open Gonave, select a candidate, and trace verification, trajectories,
    attribution and SAR context in its evidence panel. Show a rejected record
    and its recorded rejection reasons as well.
-4. Open Puducherry and show its partial-input label. Missing GFW means unknown
-   vessel evidence; it does not mean no vessels were observed.
+4. Open Puducherry: all six inputs are real since December 14, but its
+   vessel evidence comes from a single Sentinel-1 pass (1 Feb 2021) and all
+   three sites share the same AIS-unmatched observations. Unmatched is an
+   investigation signal, not evidence of wrongdoing.
 5. Show the ranked plan and its capacity setting. Explain that river proximity
    is a hypothesis and AIS-unmatched is an investigation signal.
 6. Show benchmark caveats: CNN verification precision gain +0.080 with 0.703

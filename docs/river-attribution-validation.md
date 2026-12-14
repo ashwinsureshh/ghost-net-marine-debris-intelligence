@@ -39,8 +39,8 @@ stores top-source frequencies, ranks and input hashes in
 
 All recorded attributions have candidates. These denominators exclude detections
 without attribution, principally rejected detections; they are not all detection
-counts or confirmed source labels. Puducherry remains partial because GFW is
-unavailable. Its six attributions are a very small sample.
+counts or confirmed source labels. Puducherry's GFW input was added on
+December 14; that does not change attribution. Its six attributions are a very small sample.
 
 Honduras's modal top source has regional emission rank 60 (164 attributions);
 Gonave's has rank 20 (46); Puducherry's has rank 4 (5). Geography/trajectory

@@ -35,7 +35,10 @@ def test_published_sensitivity_matches_current_input_files():
         assert hashlib.sha256(source.read_bytes()).hexdigest() == run["input_sha256"]
         assert run["summary"]["variants"] == len(run["variants"]) == 24
         if run["region"] == "puducherry_coast":
-            assert run["inputs_degraded"]
+            # Real GFW input since the 2026-12-14 re-export. All three verified
+            # sites share correlation strength 1.0, so reweighting the vessel
+            # signal moves every score equally and cannot reorder them.
+            assert not run["inputs_degraded"]
             for name, row in run["variants"].items():
                 if name.startswith("dark_vessel_signal:"):
                     assert row["max_rank_shift"] == 0

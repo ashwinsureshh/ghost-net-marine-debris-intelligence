@@ -63,6 +63,23 @@ def test_malformed_rows_cannot_be_silently_skipped(change):
         parse(report(**change))
 
 
+def test_null_dataset_is_an_empty_window_not_an_error():
+    # GFW answers a window with no SAR rows (e.g. no Sentinel-1 pass) as
+    # {"<dataset>": null}. Verified 2026-12-14: busy Chennai ports get null for
+    # every pass-less week and rows on pass days. It means "no rows", exactly like
+    # an empty list, and says nothing about coverage or vessel absence.
+    value = {"entries": [{"public-global-sar-presence:v5.0": None}], "nextOffset": None}
+    assert parse(value) == []
+
+
+@pytest.mark.parametrize("group", [{"public-global-sar-presence:v5.0": "oops"},
+                                   {"public-global-sar-presence:v5.0": {}},
+                                   {"some-other-dataset": None}])
+def test_other_unexpected_shapes_still_fail(group):
+    with pytest.raises(gfw.GFWError, match="Unexpected GFW"):
+        parse({"entries": [group], "nextOffset": None})
+
+
 def test_half_open_window_and_stable_identity():
     assert parse(report(date=END.isoformat())) == []
     assert parse(report())[0].id == parse(report(entryTimestamp="changed"))[0].id

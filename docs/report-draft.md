@@ -166,7 +166,7 @@ attached by this project must be distinguished from the source dataset.
 |---|---:|---:|---:|---|
 | Gulf of Honduras | 155 | 112 | 43 | Real inputs including GFW; open sea only |
 | Gulf of Gonave | 12 | 2 | 10 | Real inputs including GFW; holdout provenance retained; open sea only |
-| Puducherry coast | 6 | 3 | 3 | Partial: GFW unavailable; open sea only |
+| Puducherry coast | 6 | 3 | 3 | Real inputs including GFW (added Dec 14, one SAR pass); open sea only |
 | Synthetic coastal demo | 7 | 3 | 4 | Illustrative only |
 
 Source: committed [run artifacts](../webapp_data/). Passing verification is an
