@@ -3,7 +3,44 @@
 Completed on the workstation, September 16–17, 2026. Branch:
 `codex/coverage-indian-ocean`, stacked on the UI PR #15.
 
-## Measured output
+## Update — December 14, 2026: GFW vessel input added
+
+The September record below is historical. The served run is the November 8
+open-sea export (6 candidates / 3 verified), re-exported on December 14 only to
+add GFW. Detections, verifications, trajectories, attributions and protected
+areas are identical to the November 8 export; only vessel correlations and
+provenance notes changed.
+
+**Why GFW was missing.** The vessel query is the run window padded by 7 days
+(14 January – 8 February 2021). GFW's 4wings report answers a window with no SAR
+rows as a dataset key with a `null` value. The first weekly chunk (14–21 January)
+had no Sentinel-1 pass, the parser rejected that `null` as a malformed report,
+and the whole fetch stopped before the chunk containing the 1 February pass.
+A daily query showed SAR detections only on Sentinel-1 pass days (8 January,
+1 February, then every 12 days); busy Chennai ports, used as a control, also
+return `null` for every pass-less week. `null` therefore means "no rows in this
+window", like an empty list, and is now read that way (`src/ghostnet/gfw.py`,
+tested in `tests/test_gfw.py`). Other unexpected shapes still fail.
+
+**What it adds.** 32 SAR grid observations, all from the 1 February pass, none
+with a provider AIS match. All three verified sites correlate at strength 1.0
+with largely the same observations, so their vessel signals are not independent,
+and priority ranks are unchanged (`eval/priority_sensitivity.json`). Unmatched
+is an investigation signal on a coast with many small craft without AIS, not
+evidence of wrongdoing.
+
+```text
+py -3.11 scripts/fetch_gfw.py --region puducherry_coast --chunk-days 31
+py -3.11 scripts/export_run.py --region puducherry_coast --detector cnn --checkpoint models/detector_v1.pt --step-hours 12
+```
+
+The pilot, acquisition-selection and dataset-extract notes were carried over from
+the November 8 artifact after a check that every pipeline result other than vessel
+correlations is identical; a GFW note replaces the earlier failed-GFW note.
+
+- Served artifact SHA-256 (December 14): `cfa65de93950d5616006eb3521ef48e7e500a1b353f863ea5b3f356f3aeb81b3`
+
+## Measured output (September 16–17, historical)
 
 Artifact: `webapp_data/puducherry_coast.run.json`.
 

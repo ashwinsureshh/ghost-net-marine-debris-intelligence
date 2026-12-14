@@ -866,7 +866,8 @@ Honduras recommendations are sensitive to the weight choice; this supports
 showing alternative priorities during human review. These fractions describe
 the specified perturbation grid, not probabilities of a wrong decision.
 Gonave/Puducherry first choices stayed stable under this grid; that does not
-establish correctness. Puducherry still lacks GFW: perturbing that unavailable
+establish correctness. Puducherry has had GFW input since its December 14 re-export; all three of
+its sites share vessel correlation strength 1.0, so perturbing that
 component changes no ranks. Candidate IDs are acquisition records, not unique
 confirmed debris objects. Rank correlations use ordinal positions with ID-based
 tie-breaking, and all comparisons hold upstream evidence fixed. This is not a
@@ -994,7 +995,7 @@ is the "specific and explainable" half of the §12 criterion.
 `gfw` was absent in this measurement, so dark-vessel correlation was degraded
 *before* the ablation began. This row measures removing an agent that was not
 working, which is not evidence that it does not matter. The artefact records
-this as `inputs_degraded_before_ablation`. GFW inputs now exist for Honduras and Gonave; a replacement ablation is still outstanding.
+this as `inputs_degraded_before_ablation`. GFW inputs now exist for Honduras and Gonave; the replacement ablation with real GFW input is the [full-input repeat](#full-input-repeat-including-gfw--september-22) below (September 22, repeated on the open-sea exports November 8).
 
 **`without_attribution` changes only attribution.** Nothing downstream consumes
 it — the dispatch plan and its ranking are unchanged. That is honest and worth
@@ -1014,8 +1015,8 @@ is currently inert.
 
 ### Caveats
 
-1. **`without_vessels` is uninformative** until GFW data exists, for the reason
-   above.
+1. **`without_vessels` is uninformative in this measurement** because GFW was
+   absent, for the reason above; the full-input repeat below supersedes it.
 2. **Dispatched is capacity-bounded at 3** (FR-6.2), so it is insensitive to
    changes that do not alter the top of the ranking. Read `top_score` and the
    verified/rejected split alongside it.

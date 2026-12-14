@@ -4,6 +4,24 @@ Updated 2026-09-09 on the MacBook Air from committed evidence at `1c9ff5c`.
 This snapshot does not include unpushed workstation work. No results were
 re-measured for this update.
 
+## Status update — 2026-12-14
+
+- **All three real regions now have GFW vessel input.** Puducherry's fetch had
+  stopped on GFW's `null` answer for a week with no Sentinel-1 pass; that is now
+  read as "no rows". Puducherry was re-exported with 32 SAR observations from the
+  1 February 2021 pass; every other result is unchanged. See the
+  [Puducherry update](puducherry-pilot.md#update--december-14-2026-gfw-vessel-input-added).
+- Fresh GFW fetches for Honduras and Gonave (dataset now v5.0) match the served
+  caches (one Gonave observation changed its AIS-match label), so they were not
+  re-exported.
+- "Remaining work" items 1–2 below are done: GFW ingestion is implemented and
+  cached, and the vessel ablation was repeated with real GFW input on September
+  22 and on the open-sea exports on November 8 (top score 0.841 full vs 0.8511
+  without vessels). Published case-study comparison and the river-ranking caveats
+  stand as recorded in [eval/results.md](../eval/results.md).
+- Demo: December 28. Feature freeze: December 24 (no merges after it, because
+  every merge to `main` redeploys the live console).
+
 ## Release update — 2026-09-21
 
 The sections below retain the **main-branch evidence snapshot** from September 9.

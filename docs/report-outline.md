@@ -14,7 +14,7 @@ validation outstanding. A completed implementation does not close an accuracy cl
 | Architecture and implementation | **[E]** | Draft covers six agents, artifact/API split and human review |
 | Evaluation methodology | **[E]** | Retain sparse-label, within-tile and held-out selection limits |
 | Measured results | **[E]** | Read JSON-backed findings in draft and eval/results.md |
-| Regional demonstrations | **[E]** | Three real runs plus synthetic; Puducherry partial |
+| Regional demonstrations | **[E]** | Three real runs plus synthetic; all six inputs real since Dec 14 |
 | Discussion and conclusion | **[W]** | Team reviews argument; preserve negative findings |
 | External validation | **[B]** | Local labels, river-ranking comparison and vessel reference checks |
 | Presentation and demo | **[W]** | Screenshots, final slides and manual direct-file offline check |

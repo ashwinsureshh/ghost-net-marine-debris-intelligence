@@ -156,7 +156,8 @@ values and the source.
 **"What would change your conclusions?"**
 Independent local labels, river-ranking/reference comparisons and vessel-context
 validation could change the conclusions. Credentials and real-input integration
-are now complete for Honduras and Gonave. Puducherry GFW remains unavailable.
+are now complete for all three real regions; Puducherry's GFW input was
+added on December 14 (one Sentinel-1 pass).
 The September 22 full-input repeat shows vessel evidence affects scoring;
 independent correctness remains unmeasured.
 
@@ -197,7 +198,8 @@ provenance; Gonave has a geographic-holdout note, not independent local labels.
 1. State research-prototype framing and the selected historical region/window.
 2. Show coverage: three real regions; blank areas are unanalysed. Synthetic is separate.
 3. Open a verified and rejected candidate; trace recorded evidence, not ground truth.
-4. Show Puducherry's partial-input label: GFW unavailable means unknown evidence.
+4. Show Puducherry's vessel evidence: one Sentinel-1 pass (1 Feb 2021), shared
+   by all three sites, so their vessel signals are not independent.
 5. Present paired benchmark numbers: CNN +0.080 verification gain with 0.703
    within-tile region recall; explain the holdout and FR-2.2 exceptions.
 6. Show the plan's human-review requirement without recording a demonstration approval.
