@@ -1,6 +1,6 @@
 import { FlaskConical, WifiOff } from "lucide-react";
 import type { AppMeta, RunSummary } from "@/lib/types";
-import { formatDateShort } from "@/lib/utils";
+import { formatExportDate } from "@/lib/utils";
 interface HeaderProps {
   meta: AppMeta | null; runs: RunSummary[]; activeRunId: string | null;
   onRunChange: (runId: string) => void; staticMode: boolean;
@@ -13,7 +13,7 @@ export function Header({ meta, runs, activeRunId, onRunChange, staticMode }: Hea
       <label htmlFor="run-select">Observation region</label>
       <select id="run-select" value={activeRunId ?? ""} onChange={e => onRunChange(e.target.value)} disabled={!runs.length}>
         {!runs.length && <option value="">No runs available</option>}
-        {runs.map(run => <option key={run.run_id} value={run.run_id}>{run.region_name ?? run.run_id}{run.generated_at ? ` — exported ${formatDateShort(run.generated_at)}` : ''}</option>)}
+        {runs.map(run => <option key={run.run_id} value={run.run_id}>{run.region_name ?? run.run_id}{run.generated_at ? ` — exported ${formatExportDate(run.generated_at)}` : ''}</option>)}
       </select>
     </div>
     <div className="atlas-run-status">

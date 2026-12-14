@@ -148,8 +148,15 @@ export function EvidencePanel({ artefact, detectionId, score, rank, robustness, 
                 <Field label="Acquired" value={formatDate(detection.acquired_at)} />
                 <Field label="Tile" value={detection.tile_id} mono />
                 <Field label="Detector" value={detection.detector.toUpperCase()} />
-                <Field label="Mean FDI" value={detection.fdi_mean.toFixed(4)} />
-                <Field label="Mean NDVI" value={detection.ndvi_mean.toFixed(4)} />
+                {/* The CNN export writes 0.0 here on purpose (the index did not
+                    make the call); shown as a number it contradicted the
+                    measured values on the Checks tab. */}
+                {detection.detector === "cnn"
+                  ? <Field label="FDI / NDVI" value="Not used by the CNN · measured values in Checks" />
+                  : <>
+                    <Field label="Mean FDI" value={detection.fdi_mean.toFixed(4)} />
+                    <Field label="Mean NDVI" value={detection.ndvi_mean.toFixed(4)} />
+                  </>}
                 <Field label="Area" value={`${detection.area_km2.toFixed(4)} km² (${detection.area_px} px)`} />
               </dl>
               {score && <ScoreBreakdown score={score} />}
