@@ -120,6 +120,11 @@ def parse_report(report: dict, *, matched: bool, bbox: tuple,
             rows.append((DATASET, group))
         else:
             for dataset, values in group.items():
+                if dataset.startswith("public-global-sar-presence:") and values is None:
+                    # GFW's answer for a window with no SAR rows (e.g. no
+                    # Sentinel-1 pass): same meaning as []. Like an empty list it
+                    # says nothing about coverage or vessel absence.
+                    continue
                 if (not dataset.startswith("public-global-sar-presence:")
                         or not isinstance(values, list)):
                     raise GFWError("Unexpected GFW dataset or report shape")
