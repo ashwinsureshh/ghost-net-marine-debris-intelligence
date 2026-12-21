@@ -8,6 +8,8 @@
  * artefact. It is a modelled trajectory, not observed movement.
  */
 
+import { parseUtc } from "./utils.ts";
+
 export interface TrackPoint {
   t: string;
   lon: number;
@@ -66,8 +68,8 @@ export function sampleTrack(points: readonly TrackPoint[], fraction: number,
   const a = points[step];
   const b = points[next];
   const mix = (x: number, y: number) => x + (y - x) * w;
-  const ta = Date.parse(a.t);
-  const tb = Date.parse(b.t);
+  const ta = parseUtc(a.t).getTime();
+  const tb = parseUtc(b.t).getTime();
   const t = Number.isFinite(ta) && Number.isFinite(tb)
     ? new Date(mix(ta, tb)).toISOString()
     : a.t;
@@ -84,6 +86,6 @@ export function sampleTrack(points: readonly TrackPoint[], fraction: number,
 /** Hours between the first and last exported point, for the time readout. */
 export function trackHours(points: readonly TrackPoint[]): number {
   if (points.length < 2) return 0;
-  const span = Math.abs(Date.parse(points[points.length - 1].t) - Date.parse(points[0].t));
+  const span = Math.abs(parseUtc(points[points.length - 1].t).getTime() - parseUtc(points[0].t).getTime());
   return Number.isFinite(span) ? span / 3_600_000 : 0;
 }
