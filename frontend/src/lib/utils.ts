@@ -19,7 +19,7 @@ export function formatCoord(lat: number, lon: number): string {
  * a 15:36 UTC optical scene look six minutes apart. Every observation time is
  * therefore parsed and shown in UTC.
  */
-function parseUtc(iso: string): Date {
+export function parseUtc(iso: string): Date {
   const zoned = /(Z|[+-]\d{2}:?\d{2})$/i.test(iso) || !iso.includes("T");
   return new Date(zoned ? iso : `${iso}Z`);
 }
